@@ -6,3 +6,5 @@ set "L=%L:"=%"
 echo %L%
 
 for /f "usebackq tokens=1,3 delims=," %i in ("%L%\order-service.log") do @echo %i,%j
+
+for %m in (order-service payment-service inventory-service web-frontend deploy) do (echo -- %m & git shortlog -sn HEAD -- "%m")
