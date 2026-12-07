@@ -1,0 +1,8 @@
+set L="handson labs\Day 1\src-day1\incident-logs"
+
+#remove double quotes
+set "L=%L:"=%"
+
+echo %L%
+
+for /f "usebackq tokens=1,3 delims=," %i in ("%L%\order-service.log") do @echo %i,%j
