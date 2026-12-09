@@ -1,0 +1,15 @@
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\bin\Debug\net10.0\BankingAppV1.exe
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\bin\Debug\net10.0\BankingAppV1.deps.json
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\bin\Debug\net10.0\BankingAppV1.runtimeconfig.json
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\bin\Debug\net10.0\BankingAppV1.dll
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\bin\Debug\net10.0\BankingAppV1.pdb
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.GeneratedMSBuildEditorConfig.editorconfig
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.AssemblyInfoInputs.cache
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.AssemblyInfo.cs
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.csproj.CoreCompileInputs.cache
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.dll
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\refint\BankingAppV1.dll
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.pdb
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingAppV1.genruntimeconfig.cache
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\ref\BankingAppV1.dll
+E:\LTIMindtree\BCATraining\BankingAppV1\BankingAppV1\obj\Debug\net10.0\BankingA.4FD6050C.Up2Date
