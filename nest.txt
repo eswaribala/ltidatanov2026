@@ -2,4 +2,7 @@
 npx --yes create-nx-workspace@latest ltm-banking --preset=nest --appName=api-gateway --workspaceType=integrated --packageManager=npm --e2eTestRunner=none --unitTestRunner=jest --nxCloud=skip --skipGit --interactive=false
 
 2) Show Project
-npx nx show project customer-api
+npx nx show projects
+
+3) npx nx serve api-gateway
+
