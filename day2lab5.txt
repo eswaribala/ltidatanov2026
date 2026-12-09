@@ -1,0 +1,1 @@
+for i in incidents/INC-22*; do printf '%s ' "${i##*/}"; f=$(ls "$i"/*.log | head -n 1); python3 ../tools/tracewalk.py "$f" --app com.retail.orders,Retail.Payments 2>&1 | grep -m 1 -E 'Root cause|no stack'; done
