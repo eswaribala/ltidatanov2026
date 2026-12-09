@@ -1,5 +1,5 @@
 1) Generate the app
-# from the workspace root (boeing-insurance)
-npx nx g @nx/nest:app customer-api --e2eTestRunner=none
+npx --yes create-nx-workspace@latest ltm-banking --preset=nest --appName=api-gateway --workspaceType=integrated --packageManager=npm --e2eTestRunner=none --unitTestRunner=jest --nxCloud=skip --skipGit --interactive=false
+
 2) Show Project
 npx nx show project customer-api
