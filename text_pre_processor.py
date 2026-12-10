@@ -19,17 +19,17 @@ nltk.download("punkt")
 nltk.download("punkt_tab")
 nltk.download("stopwords")
 nltk.download("wordnet")
-env_path = os.path.join(os.path.dirname(__file__), '..', '.env')
+env_path = os.path.join(os.path.dirname(__file__),'..', '..', '.env')
 load_dotenv(dotenv_path=env_path)
 
-scrape_url = os.getenv("quotes_url")
+#scrape_url = os.getenv("quotes_url")
 language = os.getenv("language")
 
 #create the headers 
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
 }
-
+'''
 #read text from the url
 def read_text_from_url(url):
       
@@ -38,23 +38,36 @@ def read_text_from_url(url):
             return response.text
         else:
             raise Exception(f"Failed to fetch data from {url}. Status code: {response.status_code}")
-
+'''
 def create_tokens(text):
-    #print(text[0].text)
-    #clean the text
-    cleaned_text = text[0].text.lower()
+
+    if isinstance(text, str):
+        cleaned_text = text
+
+    elif isinstance(text, list):
+        cleaned_text = ' '.join(
+            item.get_text() if hasattr(item, 'get_text')
+            else str(item)
+            for item in text
+        )
+
+    elif hasattr(text, 'get_text'):
+        cleaned_text = text.get_text(separator=' ', strip=True)
+
+    else:
+        raise TypeError("Unsupported text input type")
+
+    cleaned_text = cleaned_text.lower()
     cleaned_text = re.sub(r'\s+', ' ', cleaned_text).strip()
     cleaned_text = re.sub(r'[^\w\s]', '', cleaned_text)
-    #print(cleaned_text)
-    #tokenization
-    tokens = word_tokenize(cleaned_text)
-    return tokens
+
+    return word_tokenize(cleaned_text)
 
 def stopword_removal(tokens):
     stop_words = set(stopwords.words(language))
     filtered_tokens = [token for token in tokens if token not in stop_words]
     return filtered_tokens
-
+'''
 def stemming(tokens):
    
     porter_stemmer = PorterStemmer()
@@ -80,7 +93,7 @@ def embeddings(tokens):
     tfidf_vectorizer = TfidfVectorizer()
     tfidf_matrix = tfidf_vectorizer.fit_transform(tokens)
     return tfidf_matrix
-
+'''
 def word_cloud(tokens):
     text = ' '.join(tokens)
     wordcloud = WordCloud(width=800, height=400, background_color='white').generate(text)
@@ -92,26 +105,27 @@ def word_cloud(tokens):
 
 if __name__ == "__main__":
     try:
-        text = read_text_from_url(scrape_url)
+       #text = read_text_from_url(scrape_url)
         #print(text[:500])  # Print the first 500 characters of the fetched text
         #html parsing
-        soup = BeautifulSoup(text, 'html.parser')
+        #soup = BeautifulSoup(text, 'html.parser')
         #extracting the quotes
         #find by xpath
-        text = soup.select('#content_inner > article > p')
+        text = "A Large Language Model (LLM) is an advanced AI that processes a prompt, which includes instructions and input data, to generate human-like text"
+
         tokens = create_tokens(text)
         tokens = stopword_removal(tokens)
         word_cloud(tokens)
-        tokens = stemming(tokens)
-        tokens = lemmatization(tokens)
-        tokens = remove_most_common_tokens(tokens, n=10)
+        #tokens = stemming(tokens)
+        #tokens = lemmatization(tokens)
+        #tokens = remove_most_common_tokens(tokens, n=10)
         #count the number of tokens
         print(f"Number of tokens: {len(tokens)}")
         print(f"Tokens: {tokens}")
-        freq_dist = frequency_analysis(tokens)
-        print(f"Frequency distribution: {freq_dist.most_common(10)}")
-        tfidf_matrix = embeddings(tokens)
-        print(f"TF-IDF matrix shape: {tfidf_matrix.shape}")
+        #freq_dist = frequency_analysis(tokens)
+        #print(f"Frequency distribution: {freq_dist.most_common(10)}")
+        #tfidf_matrix = embeddings(tokens)
+       # print(f"TF-IDF matrix shape: {tfidf_matrix.shape}")
         
     except Exception as e:
         print(str(e))
