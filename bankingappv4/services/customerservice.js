@@ -1,31 +1,61 @@
-export class CustomerService{
+export class CustomerService {
 
-    static customers = [];
+    constructor() {
+        this.customers = [];
+    }
 
-    addCustomer(customer){
+    async addCustomer(customer) {
+
+        customer.id = Number(customer.id);
+
         this.customers.push(customer);
     }
 
-    getCustomerById(id){
-        return this.customers.find(customer => customer.getId() === id);
+    async getCustomerById(id) {
+
+        return this.customers.find(
+            customer => customer.id === Number(id)
+        );
     }
 
-    getAllCustomers(){
+    async getAllCustomers() {
+
         return this.customers;
     }
 
-    updateCustomer(id, updatedCustomer){
-        const index = this.customers.findIndex(customer => customer.getId() === id);    
-    if (index !== -1) {
-        this.customers[index] = updatedCustomer;
-        return true;
-    }
-}
-    deleteCustomer(id){
-        const index = this.customers.findIndex(customer => customer.getId() === id);
+    async updateCustomer(id, updatedCustomer) {
+
+        const index = this.customers.findIndex(
+            customer => customer.id === Number(id)
+        );
+
         if (index !== -1) {
-            this.customers.splice(index, 1);
+
+            this.customers[index] = {
+                ...this.customers[index],
+                ...updatedCustomer,
+                id: Number(id)
+            };
+
             return true;
         }
+
+        return false;
     }
- }
+
+    async deleteCustomer(id) {
+
+        const index = this.customers.findIndex(
+            customer => customer.id === Number(id)
+        );
+
+        if (index !== -1) {
+
+            this.customers.splice(index, 1);
+
+            return true;
+        }
+
+        return false;
+    }
+}
